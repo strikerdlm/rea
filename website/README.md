@@ -91,6 +91,19 @@ To test the GitHub Pages prefix, use
 `python3 scripts/website.py serve --port 4174 --base-path /rea/` and open
 <http://127.0.0.1:4174/rea/>.
 
+In the header, press Arrow Down on the language selector to focus the current
+language, or Arrow Up to start at the last one. Move between links with the
+arrow keys, Home and End. Enter follows a link. Escape returns to the selector,
+and tabbing out closes the list. The links also work without JavaScript.
+
+After preparing the site, run the optional English and Arabic keyboard check
+with a local Chromium executable. The check serves the built files in memory
+and blocks external requests.
+
+```sh
+CHROMIUM_PATH=/path/to/chromium node --test website/language-picker.test.mjs
+```
+
 ## Contribute a page or correction
 
 Edit the page's HTML in `public/`. Keep the question, evidence and result easy to

@@ -40,14 +40,61 @@ document.querySelectorAll("[data-language]").forEach(followLanguage);
 
 const picker = document.querySelector(".language-picker");
 if (picker !== null) {
-  document.addEventListener("click", (event) => {
-    if (!picker.contains(event.target)) picker.open = false;
-  });
+  const summary = picker.querySelector("summary");
+  const nav = picker.querySelector("nav");
+  const links = [...nav.querySelectorAll("a[data-language]")];
+  const closeOutside = (event) => {
+    if (picker.open && !picker.contains(event.target)) picker.open = false;
+  };
+  document.addEventListener("click", closeOutside);
+  document.addEventListener("focusin", closeOutside);
+
+  function languageDestinations(index) {
+    // Follow the grid's direction, not the writing direction of each language.
+    const style = getComputedStyle(nav);
+    const columns = style.gridTemplateColumns.split(" ").length;
+    const forward = style.direction === "rtl" ? -1 : 1;
+    return {
+      Home: 0,
+      End: links.length - 1,
+      ArrowLeft: index - forward,
+      ArrowRight: index + forward,
+      ArrowUp: index - columns,
+      ArrowDown: index + columns,
+    };
+  }
+
   picker.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
+    if (
+      event.isComposing ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey
+    )
+      return;
+    const { key, target } = event;
+    if (key === "Escape" && picker.open) {
+      event.preventDefault();
       picker.open = false;
-      picker.querySelector("summary").focus();
+      summary.focus();
+      return;
     }
+    if (target === summary && (key === "ArrowDown" || key === "ArrowUp")) {
+      event.preventDefault();
+      picker.open = true;
+      const current = nav.querySelector('[aria-current="true"]');
+      (key === "ArrowUp" ? links.at(-1) : (current ?? links[0])).focus();
+      return;
+    }
+    if (!key.startsWith("Arrow") && key !== "Home" && key !== "End") return;
+    const index = links.indexOf(target);
+    if (index < 0 || !picker.open) return;
+
+    const destinations = languageDestinations(index);
+    if (!Object.hasOwn(destinations, key)) return;
+    event.preventDefault();
+    links[destinations[key]]?.focus();
   });
 }
 
