@@ -15440,6 +15440,27 @@ msgctxt "runtime"
 msgid "Code selected. Use your keyboard to copy it."
 msgstr ""
 
+#: website/public/assets/main.js:218
+msgctxt "runtime"
+msgid "Filter questions and answers"
+msgstr ""
+
+#: website/public/assets/main.js:226
+msgctxt "runtime"
+msgid "Show all questions"
+msgstr ""
+
+#: website/public/assets/main.js:245
+#, python-brace-format
+msgctxt "runtime"
+msgid "{count} of {total} questions"
+msgstr ""
+
+#: website/public/assets/main.js:249
+msgctxt "runtime"
+msgid "No matches. Try another word."
+msgstr ""
+
 #: website/public/assets/page.js:71
 #, python-brace-format
 msgctxt "runtime"

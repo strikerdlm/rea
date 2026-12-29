@@ -133,7 +133,7 @@ async function initializeWebsite() {
 
   initializeStepComparisons();
 
-  function initializeLinkedDetails() {
+  function initializeLinkedDetails(revealFilteredTarget) {
     const revealTarget = (fragment) => {
       if (!fragment.startsWith("#")) return;
       let id;
@@ -143,7 +143,7 @@ async function initializeWebsite() {
         return;
       }
       const target = document.getElementById(id);
-      let opened = false;
+      let opened = revealFilteredTarget?.(target) ?? false;
       for (let element = target; element; element = element.parentElement) {
         if (element instanceof HTMLDetailsElement && !element.open) {
           element.open = true;
@@ -163,7 +163,7 @@ async function initializeWebsite() {
     revealTarget(window.location.hash);
   }
 
-  initializeLinkedDetails();
+  initializeLinkedDetails(initializeFaqFilter(t));
 
   function initializeBackToTop() {
     const link = document.querySelector(".back-to-top");
@@ -195,3 +195,82 @@ async function initializeWebsite() {
 initializeWebsite().catch((cause) => {
   console.error("Website initialization failed", cause);
 });
+
+function initializeFaqFilter(t) {
+  const faq = document.querySelector("[data-faq]");
+  if (!faq) return;
+
+  const locale = document.documentElement.lang;
+  const number = new Intl.NumberFormat(locale);
+  const normalize = (text) => text.normalize("NFC").toLocaleLowerCase(locale);
+  const sections = Array.from(faq.querySelectorAll(".article-section"));
+  const questions = Array.from(faq.querySelectorAll(".faq-item"), (item) => {
+    // Include closed answers, without indexing the names of copy controls.
+    const copy = item.cloneNode(true);
+    copy.querySelectorAll("button").forEach((button) => button.remove());
+    return { item, text: normalize(copy.textContent) };
+  });
+
+  const search = document.createElement("search");
+  search.className = "faq-filter";
+  const label = document.createElement("label");
+  label.htmlFor = "faq-query";
+  label.textContent = t("Filter questions and answers");
+  const input = document.createElement("input");
+  input.type = "search";
+  input.id = label.htmlFor;
+  input.autocomplete = "off";
+  input.spellcheck = false;
+  const clear = document.createElement("button");
+  clear.type = "button";
+  clear.textContent = t("Show all questions");
+  const status = document.createElement("span");
+  status.setAttribute("role", "status");
+  status.setAttribute("aria-atomic", "true");
+  search.append(label, input, clear, status);
+  faq.prepend(search);
+
+  function filter() {
+    const words = normalize(input.value).match(/\S+/gu) ?? [];
+    let count = 0;
+    for (const { item, text } of questions) {
+      item.hidden = !words.every((word) => text.includes(word));
+      if (!item.hidden) count++;
+    }
+    for (const section of sections) {
+      section.hidden = !section.querySelector(".faq-item:not([hidden])");
+    }
+    clear.disabled = !input.value;
+    status.textContent = count
+      ? t("{count} of {total} questions", {
+          count: number.format(count),
+          total: number.format(questions.length),
+        })
+      : t("No matches. Try another word.");
+  }
+
+  function reset() {
+    input.value = "";
+    filter();
+  }
+
+  input.addEventListener("input", filter);
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !event.isComposing && input.value) {
+      event.preventDefault();
+      reset();
+    }
+  });
+  clear.addEventListener("click", () => {
+    reset();
+    input.focus();
+  });
+  filter();
+
+  // Topic links, answer links and history navigation share the same reveal path.
+  return (target) => {
+    if (!faq.contains(target) || !target.closest("[hidden]")) return false;
+    reset();
+    return true;
+  };
+}

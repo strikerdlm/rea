@@ -18721,6 +18721,27 @@ msgctxt "runtime"
 msgid "On this page"
 msgstr ""
 
+#: website/public/assets/main.js:218
+msgctxt "runtime"
+msgid "Filter questions and answers"
+msgstr "ചോദ്യങ്ങളും ഉത്തരങ്ങളും തിരയുക"
+
+#: website/public/assets/main.js:226
+msgctxt "runtime"
+msgid "Show all questions"
+msgstr "എല്ലാ ചോദ്യങ്ങളും കാണിക്കുക"
+
+#: website/public/assets/main.js:245
+#, python-brace-format
+msgctxt "runtime"
+msgid "{count} of {total} questions"
+msgstr "{total} ചോദ്യങ്ങളിൽ {count} എണ്ണം കാണിക്കുന്നു"
+
+#: website/public/assets/main.js:249
+msgctxt "runtime"
+msgid "No matches. Try another word."
+msgstr "ഫലങ്ങളൊന്നും കണ്ടെത്തിയില്ല. മറ്റൊരു വാക്ക് പരീക്ഷിക്കുക."
+
 #, python-brace-format
 #~ msgctxt "page:index.html"
 #~ msgid "{ph0}{ph1}we've been working on {ph2}{ph3} {ph4}learn more{ph5}{ph6}"
