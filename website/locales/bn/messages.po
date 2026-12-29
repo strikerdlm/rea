@@ -18327,6 +18327,27 @@ msgctxt "runtime"
 msgid "On this page"
 msgstr ""
 
+#: website/public/assets/main.js:218
+msgctxt "runtime"
+msgid "Filter questions and answers"
+msgstr "প্রশ্ন ও উত্তর ফিল্টার করুন"
+
+#: website/public/assets/main.js:226
+msgctxt "runtime"
+msgid "Show all questions"
+msgstr "সব প্রশ্ন দেখান"
+
+#: website/public/assets/main.js:245
+#, python-brace-format
+msgctxt "runtime"
+msgid "{count} of {total} questions"
+msgstr "{total}টি প্রশ্নের মধ্যে {count}টি দেখানো হচ্ছে"
+
+#: website/public/assets/main.js:249
+msgctxt "runtime"
+msgid "No matches. Try another word."
+msgstr "কোনো মিল পাওয়া যায়নি। অন্য শব্দ দিয়ে চেষ্টা করুন।"
+
 #, python-brace-format
 #~ msgctxt "page:index.html"
 #~ msgid "{ph0}{ph1}we've been working on {ph2}{ph3} {ph4}learn more{ph5}{ph6}"

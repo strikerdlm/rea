@@ -384,6 +384,55 @@ section[id] {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
+.faq-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 2.4rem 1.6rem;
+  border-top: 1px solid var(--line);
+}
+.faq-filter label,
+.faq-filter [role="status"] {
+  flex-basis: 100%;
+}
+.faq-filter label {
+  font-weight: 600;
+}
+.faq-filter [role="status"] {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.faq-filter input,
+.faq-filter button {
+  min-height: 44px;
+  min-width: 0;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  color: var(--ink);
+  background: var(--page);
+}
+.faq-filter input {
+  flex: 1 1 18rem;
+  border-color: var(--muted);
+}
+.faq-filter button {
+  background: var(--raised);
+}
+.faq-filter button:enabled:hover {
+  background: var(--soft);
+}
+.faq-filter button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+@media print {
+  .faq-filter {
+    display: none;
+  }
+}
 .faq-list {
   border-top: 1px solid var(--line);
 }

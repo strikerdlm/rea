@@ -16800,6 +16800,27 @@ msgctxt "runtime"
 msgid "On this page"
 msgstr ""
 
+#: website/public/assets/main.js:218
+msgctxt "runtime"
+msgid "Filter questions and answers"
+msgstr "筛选问题和答案"
+
+#: website/public/assets/main.js:226
+msgctxt "runtime"
+msgid "Show all questions"
+msgstr "显示所有问题"
+
+#: website/public/assets/main.js:245
+#, python-brace-format
+msgctxt "runtime"
+msgid "{count} of {total} questions"
+msgstr "共 {total} 个问题，显示 {count} 个"
+
+#: website/public/assets/main.js:249
+msgctxt "runtime"
+msgid "No matches. Try another word."
+msgstr "没有匹配的结果。请换个关键词试试。"
+
 #, python-brace-format
 #~ msgctxt "page:index.html"
 #~ msgid "{ph0}{ph1}we've been working on {ph2}{ph3} {ph4}learn more{ph5}{ph6}"

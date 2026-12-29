@@ -188,7 +188,15 @@ describe its recorded investigation; update them only when repeating that work.
 - `public/showcase/th04/index.html`: TH04's 16-bit DOS bullet-angle calculation and compiler checks.
 - `public/showcase/ctf/index.html`: DownUnderCTF's masked-squares flag checker, extracted equations and real process captures.
 - `public/get-started/index.html`: agent setup, first CLI result and provider guides.
-- `public/faq/index.html`: concise answers about setup, updates, analysis and troubleshooting.
+- `public/faq/index.html` covers setup, updates, analysis and troubleshooting.
+  The FAQ filter matches every search term anywhere in a question or its answer,
+  including closed answers. Press Escape or choose **Show all questions** to clear
+  the filter. A link to a hidden question or topic clears it automatically.
+  Searches stay in the page. All questions are available without JavaScript.
+  For a keyboard check, open the first question, search for `macOS` and follow
+  the link to `#install`. Check that the first question is visible and still open.
+  Try an unmatched word, listen for the result count and press Escape. Check
+  that the filter keeps focus and the original open question is still open.
 - `public/contributors/index.html`: one searchable, commit-ranked grid of GitHub contributors, with profile links and contribution guidance.
 - `public/guides/`: a guide hub and native, JavaScript/Electron and browser examples.
 - `public/guides/what-is-reverse-engineering/index.html`: a plain-English explanation of reverse engineering, its uses, methods and legal caveats.

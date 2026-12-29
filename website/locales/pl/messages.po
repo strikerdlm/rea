@@ -18527,6 +18527,27 @@ msgctxt "runtime"
 msgid "On this page"
 msgstr ""
 
+#: website/public/assets/main.js:218
+msgctxt "runtime"
+msgid "Filter questions and answers"
+msgstr "Filtruj pytania i odpowiedzi"
+
+#: website/public/assets/main.js:226
+msgctxt "runtime"
+msgid "Show all questions"
+msgstr "Pokaż wszystkie pytania"
+
+#: website/public/assets/main.js:245
+#, python-brace-format
+msgctxt "runtime"
+msgid "{count} of {total} questions"
+msgstr "Pytania ({count} z {total})"
+
+#: website/public/assets/main.js:249
+msgctxt "runtime"
+msgid "No matches. Try another word."
+msgstr "Brak wyników. Spróbuj użyć innego słowa."
+
 #, python-brace-format
 #~ msgctxt "page:index.html"
 #~ msgid "{ph0}{ph1}we've been working on {ph2}{ph3} {ph4}learn more{ph5}{ph6}"
